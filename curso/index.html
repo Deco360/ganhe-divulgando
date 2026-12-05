@@ -6,51 +6,188 @@
 <title>Aprenda Fácil: curso completo</title>
 <meta name="description" content="Curso Aprenda Fácil: 26 aulas em 4 módulos, vídeo e IA para o comércio da sua cidade, direto no celular.">
 <style>
-:root{--ink:#1f2a28;--mut:#5b6967;--line:#e3e8e6;--g:#1f8a70;--bg:#fbfcfb}
+:root{
+  --bg:#0d0b1a; --bg2:#151129; --card:#1c1735; --line:rgba(255,255,255,.09);
+  --ink:#f4f2ff; --mut:#a79fc9;
+  --m1:#8b5cf6; --m2:#fb923c; --m3:#2dd4bf; --m4:#f472b6;
+}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:720px;margin:0 auto;padding:28px 20px 56px}
-h1{font-size:32px;line-height:1.15;margin:0 0 6px}
-h2{font-size:20px;line-height:1.25;margin:0 0 10px}
-.tag{display:inline-block;color:var(--g);font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
-.lead{color:var(--mut);margin:0 0 8px}
-a{color:var(--g)}
-.playerbox{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px;margin:14px -20px 0;padding-left:20px;padding-right:20px}
-#atual{font-weight:700;font-size:16px;margin:0 0 8px}
-video{width:100%;max-height:70vh;background:#000;border-radius:12px;display:block}
-.mod{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.lista{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.lista button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
-.lista button:active{background:#f1f5f3}
-.lista b{font-weight:650}
-.lista span{color:var(--mut);font-size:14px;white-space:nowrap}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}nav a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-size:15px;color:var(--ink)}
-footer{margin-top:26px;font-size:14px;color:var(--mut)}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 420px at 12% -6%, rgba(139,92,246,.28), transparent 60%),
+    radial-gradient(560px 420px at 95% 12%, rgba(45,212,191,.20), transparent 60%),
+    radial-gradient(700px 520px at 55% 110%, rgba(244,114,182,.16), transparent 60%),
+    var(--bg);}
+main{max-width:980px;margin:0 auto;padding:0 20px 70px}
+a{color:inherit}
+
+/* HERO */
+.hero{padding:64px 0 34px;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.4);color:#c4b5fd;
+  font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.tag .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+h1{font-size:clamp(38px,7vw,62px);line-height:1.05;margin:18px 0 14px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(92deg,#a78bfa 0%,#f472b6 45%,#fb923c 75%,#2dd4bf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;max-width:620px;margin:0 auto}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 22px;min-width:118px}
+.stat b{display:block;font-size:24px;font-weight:800}
+.stat span{color:var(--mut);font-size:13px}
+
+.cta{display:inline-block;margin-top:30px;padding:15px 34px;border-radius:999px;text-decoration:none;
+  font-weight:800;font-size:17px;color:#fff;
+  background:linear-gradient(92deg,#8b5cf6,#ec4899);box-shadow:0 10px 30px rgba(139,92,246,.45);
+  transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(236,72,153,.5)}
+
+/* PROGRESS */
+.progress{max-width:520px;margin:26px auto 0;text-align:left}
+.progress .lbl{display:flex;justify-content:space-between;color:var(--mut);font-size:13.5px;margin-bottom:7px}
+.bar{height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#2dd4bf,#8b5cf6,#ec4899);transition:width .6s ease}
+
+/* NAV */
+nav{position:sticky;top:10px;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:36px 0 6px}
+nav a{padding:9px 18px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:650;
+  background:rgba(28,23,53,.85);border:1px solid var(--line);backdrop-filter:blur(8px);transition:border-color .15s}
+nav a:hover{border-color:rgba(255,255,255,.35)}
+
+/* MODULES */
+.mod{margin-top:44px}
+.mod-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.mod-head .n{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-weight:800;font-size:19px;color:#0d0b1a;background:var(--mc,#8b5cf6)}
+.mod-head h2{font-size:22px;margin:0;font-weight:750;letter-spacing:-.01em}
+.mod-head small{display:block;color:var(--mut);font-weight:500;font-size:14px;margin-top:2px}
+#m1{--mc:var(--m1)}#m2{--mc:var(--m2)}#m3{--mc:var(--m3)}#m4{--mc:var(--m4)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{position:relative;display:block;text-decoration:none;border-radius:16px;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--mc);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.thumb{position:relative;aspect-ratio:16/10;background:#0a0817;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.card:hover .thumb img{transform:scale(1.06)}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 40%,rgba(10,8,23,.65))}
+.play i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--mc);color:#0d0b1a;font-style:normal;font-size:17px;font-weight:900;
+  box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .18s ease}
+.card:hover .play i{transform:scale(1.12)}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(10,8,23,.85);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.info{padding:12px 14px 14px}
+.info b{display:block;font-size:14.5px;font-weight:650;line-height:1.35}
+.done{position:absolute;left:8px;top:8px;display:none;align-items:center;gap:5px;
+  background:#34d399;color:#06281c;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.card.watched .done{display:inline-flex}
+.card.watched .thumb img{opacity:.55}
+
+footer{margin-top:56px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:26px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.info b{font-size:13px}}
 </style>
 </head>
 <body>
 <main>
-<span class="tag">Curso completo</span>
-<h1>Aprenda Fácil</h1>
-<p class="lead">26 aulas em 4 módulos: vídeo e IA para o comércio da sua cidade, passo a passo, direto no celular.</p>
-<nav aria-label="Atalhos"><a href="../">Página inicial</a><a href="#m1">Módulo 1</a><a href="#m2">Módulo 2</a><a href="#m3">Módulo 3</a><a href="#m4">Módulo 4</a></nav>
-<div class="playerbox">
-<p id="atual">Escolha uma aula abaixo para começar</p>
-<video id="player" controls playsinline preload="none" poster="capas/aula01.jpg"></video>
-</div>
-<section class="mod" id="m1"><h2>Módulo 1 · IA do zero</h2><ol class="lista"><li><button type="button" onclick="play(1)"><b>1. O que é IA e o que ela faz e não faz</b><span>3min04</span></button></li><li><button type="button" onclick="play(2)"><b>2. Contas, apps e pastas do zero</b><span>3min10</span></button></li><li><button type="button" onclick="play(3)"><b>3. Sua primeira imagem com IA</b><span>3min19</span></button></li><li><button type="button" onclick="play(4)"><b>4. Prompts: como escrever bons pedidos</b><span>3min23</span></button></li><li><button type="button" onclick="play(5)"><b>5. Seu primeiro vídeo com IA no Flow</b><span>3min14</span></button></li><li><button type="button" onclick="play(6)"><b>6. Limites e cuidados com IA</b><span>3min03</span></button></li></ol></section><section class="mod" id="m2"><h2>Módulo 2 · Mercado e clientes</h2><ol class="lista"><li><button type="button" onclick="play(7)"><b>7. O que dá para vender</b><span>3min10</span></button></li><li><button type="button" onclick="play(8)"><b>8. Briefing: conversar com o cliente</b><span>3min13</span></button></li><li><button type="button" onclick="play(9)"><b>9. Roteiro e texto que vende</b><span>3min05</span></button></li><li><button type="button" onclick="play(10)"><b>10. Como achar e abordar clientes</b><span>3min06</span></button></li></ol></section><section class="mod" id="m3"><h2>Módulo 3 · Ferramentas do zero</h2><ol class="lista"><li><button type="button" onclick="play(11)"><b>11. Flow I: projeto, cena e créditos</b><span>3min05</span></button></li><li><button type="button" onclick="play(12)"><b>12. Flow II: apresentadora, voz e extensões</b><span>3min03</span></button></li><li><button type="button" onclick="play(13)"><b>13. CapCut I: montar o vídeo do zero</b><span>5min30</span></button></li><li><button type="button" onclick="play(14)"><b>14. CapCut II: áudio, legenda, efeitos e exportar</b><span>4min44</span></button></li><li><button type="button" onclick="play(15)"><b>15. Canva I: criar artes para o seu cliente</b><span>4min06</span></button></li><li><button type="button" onclick="play(16)"><b>16. Canva II: suas fotos, a logo e baixar a arte</b><span>3min21</span></button></li><li><button type="button" onclick="play(17)"><b>17. Google Meu Negócio I: aparecer no mapa</b><span>3min49</span></button></li><li><button type="button" onclick="play(18)"><b>18. Google Meu Negócio II: manter o perfil vivo</b><span>3min24</span></button></li></ol></section><section class="mod" id="m4"><h2>Módulo 4 · Serviços e negócio</h2><ol class="lista"><li><button type="button" onclick="play(19)"><b>19. Tour virtual: mostrar o lugar sem o cliente ir</b><span>2min10</span></button></li><li><button type="button" onclick="play(20)"><b>20. Mapas: facilitar a chegada do cliente</b><span>1min55</span></button></li><li><button type="button" onclick="play(21)"><b>21. Seu primeiro vídeo completo</b><span>2min28</span></button></li><li><button type="button" onclick="play(22)"><b>22. Como fechar com um cliente</b><span>1min42</span></button></li><li><button type="button" onclick="play(23)"><b>23. Como cobrar pelo seu serviço</b><span>1min59</span></button></li><li><button type="button" onclick="play(24)"><b>24. Entrega e pós-venda</b><span>1min46</span></button></li><li><button type="button" onclick="play(25)"><b>25. Sistemas para organizar o negócio</b><span>1min43</span></button></li><li><button type="button" onclick="play(26)"><b>26. Plano dos 30 dias</b><span>2min05</span></button></li></ol></section>
-<footer>Toque em uma aula para assistir. Os vídeos abrem na vertical, formato de celular.</footer>
+<header class="hero">
+  <span class="tag"><span class="dot"></span> Curso completo · no ar</span>
+  <h1>Aprenda Fácil</h1>
+  <p class="lead">Vídeo e IA para o comércio da sua cidade: 26 aulas em 4 módulos, passo a passo, direto no celular.</p>
+  <div class="stats">
+    <div class="stat"><b>26</b><span>aulas</span></div>
+    <div class="stat"><b>4</b><span>módulos</span></div>
+    <div class="stat"><b>~1h20</b><span>de conteúdo</span></div>
+  </div>
+  <a class="cta" id="cta" href="aula.html?n=1" target="_blank" rel="noopener">Começar agora ▶</a>
+  <div class="progress">
+    <div class="lbl"><span>Seu progresso</span><span id="ptxt">0 de 26 aulas</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+</header>
+
+<nav aria-label="Atalhos">
+  <a href="../">Página inicial</a>
+  <a href="#m1">Módulo 1</a>
+  <a href="#m2">Módulo 2</a>
+  <a href="#m3">Módulo 3</a>
+  <a href="#m4">Módulo 4</a>
+</nav>
+
+<section class="mod" id="m1">
+  <div class="mod-head"><span class="n">1</span><div><h2>IA do zero</h2><small>O básico da inteligência artificial, sem complicação</small></div></div>
+  <div class="grid" data-mod="1"></div>
+</section>
+<section class="mod" id="m2">
+  <div class="mod-head"><span class="n">2</span><div><h2>Mercado e clientes</h2><small>O que vender, para quem e como conversar</small></div></div>
+  <div class="grid" data-mod="2"></div>
+</section>
+<section class="mod" id="m3">
+  <div class="mod-head"><span class="n">3</span><div><h2>Ferramentas do zero</h2><small>Flow, CapCut, Canva e Google Meu Negócio na prática</small></div></div>
+  <div class="grid" data-mod="3"></div>
+</section>
+<section class="mod" id="m4">
+  <div class="mod-head"><span class="n">4</span><div><h2>Serviços e negócio</h2><small>Fechar clientes, cobrar e organizar a rotina</small></div></div>
+  <div class="grid" data-mod="4"></div>
+</section>
+
+<footer>Toque em uma aula para assistir: o vídeo abre em uma janela nova, na vertical, formato de celular. Seu progresso fica salvo neste aparelho.</footer>
 </main>
 <script>
-var titulos={1:"1. O que é IA e o que ela faz e não faz",2:"2. Contas, apps e pastas do zero",3:"3. Sua primeira imagem com IA",4:"4. Prompts: como escrever bons pedidos",5:"5. Seu primeiro vídeo com IA no Flow",6:"6. Limites e cuidados com IA",7:"7. O que dá para vender",8:"8. Briefing: conversar com o cliente",9:"9. Roteiro e texto que vende",10:"10. Como achar e abordar clientes",11:"11. Flow I: projeto, cena e créditos",12:"12. Flow II: apresentadora, voz e extensões",13:"13. CapCut I: montar o vídeo do zero",14:"14. CapCut II: áudio, legenda, efeitos e exportar",15:"15. Canva I: criar artes para o seu cliente",16:"16. Canva II: suas fotos, a logo e baixar a arte",17:"17. Google Meu Negócio I: aparecer no mapa",18:"18. Google Meu Negócio II: manter o perfil vivo",19:"19. Tour virtual: mostrar o lugar sem o cliente ir",20:"20. Mapas: facilitar a chegada do cliente",21:"21. Seu primeiro vídeo completo",22:"22. Como fechar com um cliente",23:"23. Como cobrar pelo seu serviço",24:"24. Entrega e pós-venda",25:"25. Sistemas para organizar o negócio",26:"26. Plano dos 30 dias"}
-function play(n){
-var v=document.getElementById('player');
-var id='aula'+(n<10?'0'+n:n);
-v.src='videos/'+id+'.mp4';
-v.poster='capas/'+id+'.jpg';
-document.getElementById('atual').textContent=titulos[n];
-document.querySelector('.playerbox').scrollIntoView({behavior:'smooth',block:'start'});
-v.play().catch(function(){});
-}
+var AULAS=[
+[1,1,"O que é IA e o que ela faz e não faz","3min04"],
+[2,1,"Contas, apps e pastas do zero","3min10"],
+[3,1,"Sua primeira imagem com IA","3min19"],
+[4,1,"Prompts: como escrever bons pedidos","3min23"],
+[5,1,"Seu primeiro vídeo com IA no Flow","3min14"],
+[6,1,"Limites e cuidados com IA","3min03"],
+[7,2,"O que dá para vender","3min10"],
+[8,2,"Briefing: conversar com o cliente","3min13"],
+[9,2,"Roteiro e texto que vende","3min05"],
+[10,2,"Como achar e abordar clientes","3min06"],
+[11,3,"Flow I: projeto, cena e créditos","3min05"],
+[12,3,"Flow II: apresentadora, voz e extensões","3min03"],
+[13,3,"CapCut I: montar o vídeo do zero","5min30"],
+[14,3,"CapCut II: áudio, legenda, efeitos e exportar","4min44"],
+[15,3,"Canva I: criar artes para o seu cliente","4min06"],
+[16,3,"Canva II: suas fotos, a logo e baixar a arte","3min21"],
+[17,3,"Google Meu Negócio I: aparecer no mapa","3min49"],
+[18,3,"Google Meu Negócio II: manter o perfil vivo","3min24"],
+[19,4,"Tour virtual: mostrar o lugar sem o cliente ir","2min10"],
+[20,4,"Mapas: facilitar a chegada do cliente","1min55"],
+[21,4,"Seu primeiro vídeo completo","2min28"],
+[22,4,"Como fechar com um cliente","1min42"],
+[23,4,"Como cobrar pelo seu serviço","1min59"],
+[24,4,"Entrega e pós-venda","1min46"],
+[25,4,"Sistemas para organizar o negócio","1min43"],
+[26,4,"Plano dos 30 dias","2min05"]
+];
+function id(n){return 'aula'+(n<10?'0'+n:n)}
+function watched(){try{return JSON.parse(localStorage.getItem('af-assistidas')||'[]')}catch(e){return[]}}
+var w=watched();
+document.querySelectorAll('.grid').forEach(function(g){
+  var mod=+g.dataset.mod, html='';
+  AULAS.forEach(function(a){
+    if(a[0+1]!==mod)return;
+    var n=a[0], t=a[2], d=a[3], v=w.indexOf(n)>=0;
+    html+='<a class="card'+(v?' watched':'')+'" href="aula.html?n='+n+'" target="_blank" rel="noopener">'
+      +'<span class="done">✓ assistida</span>'
+      +'<span class="thumb"><img loading="lazy" src="capas/'+id(n)+'.jpg" alt="">'
+      +'<span class="play"><i>▶</i></span><span class="dur">'+d+'</span></span>'
+      +'<span class="info"><b>'+n+'. '+t+'</b></span></a>';
+  });
+  g.innerHTML=html;
+});
+var total=AULAS.length, feitas=w.filter(function(n){return n>=1&&n<=26}).length;
+document.getElementById('pbar').style.width=(feitas/total*100)+'%';
+document.getElementById('ptxt').textContent=feitas+' de '+total+' aulas';
+var prox=1;for(var i=1;i<=26;i++){if(w.indexOf(i)<0){prox=i;break}prox=26}
+var cta=document.getElementById('cta');
+cta.href='aula.html?n='+prox;
+cta.textContent=feitas===0?'Começar agora ▶':(feitas>=26?'Ver de novo ▶':'Continuar · aula '+prox+' ▶');
 </script>
 </body></html>

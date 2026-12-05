@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprenda Fácil · Aula</title>
+<meta name="description" content="Aula do curso Aprenda Fácil: vídeo e IA para o comércio da sua cidade.">
+<style>
+:root{--bg:#0d0b1a;--card:#1c1735;--line:rgba(255,255,255,.09);--ink:#f4f2ff;--mut:#a79fc9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(700px 460px at 20% -10%, rgba(139,92,246,.25), transparent 60%),
+             radial-gradient(600px 460px at 100% 30%, rgba(45,212,191,.16), transparent 60%), var(--bg);
+  min-height:100vh;display:flex;flex-direction:column}
+header{max-width:560px;width:100%;margin:0 auto;padding:22px 20px 10px}
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.crumbs a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:650;padding:7px 13px;border-radius:999px;
+  background:rgba(28,23,53,.85);border:1px solid var(--line)}
+.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;padding:5px 13px;border-radius:999px;background:rgba(139,92,246,.14);
+  border:1px solid rgba(139,92,246,.4);color:#c4b5fd;font-weight:700;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+h1{font-size:21px;line-height:1.3;margin:0 0 14px;font-weight:750}
+.stage{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:4px 20px 20px}
+.vwrap{width:100%;max-width:420px}
+video{width:100%;max-height:72vh;background:#000;border-radius:18px;display:block;
+  border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.pn a{flex:1;text-align:center;text-decoration:none;font-weight:750;font-size:15px;padding:13px 10px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);transition:border-color .15s}
+.pn a:hover{border-color:rgba(255,255,255,.35)}
+.pn a.next{background:linear-gradient(92deg,#8b5cf6,#ec4899);border:0;color:#fff}
+.pn a.dis{opacity:.35;pointer-events:none}
+.endcard{display:none;text-align:center;margin-top:18px;padding:18px;border-radius:14px;
+  background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4)}
+.endcard b{color:#34d399}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 20px 22px}
+</style>
+</head>
+<body>
+<header>
+  <div class="crumbs">
+    <a href="./">← Todas as aulas</a>
+    <a id="modlink" href="./">Módulo</a>
+  </div>
+  <span class="tag" id="modtag">Módulo</span>
+  <h1 id="titulo">Aula</h1>
+</header>
+<div class="stage">
+  <div class="vwrap">
+    <video id="player" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"></video>
+    <div class="endcard" id="endcard"><b>Aula concluída!</b><br><span id="endtxt"></span></div>
+    <div class="pn">
+      <a id="prev" href="#">← Aula anterior</a>
+      <a id="next" class="next" href="#">Próxima aula →</a>
+    </div>
+  </div>
+</div>
+<footer>Aprenda Fácil · vídeo e IA para o comércio da sua cidade</footer>
+<script>
+var AULAS=[
+[1,1,"O que é IA e o que ela faz e não faz"],[2,1,"Contas, apps e pastas do zero"],
+[3,1,"Sua primeira imagem com IA"],[4,1,"Prompts: como escrever bons pedidos"],
+[5,1,"Seu primeiro vídeo com IA no Flow"],[6,1,"Limites e cuidados com IA"],
+[7,2,"O que dá para vender"],[8,2,"Briefing: conversar com o cliente"],
+[9,2,"Roteiro e texto que vende"],[10,2,"Como achar e abordar clientes"],
+[11,3,"Flow I: projeto, cena e créditos"],[12,3,"Flow II: apresentadora, voz e extensões"],
+[13,3,"CapCut I: montar o vídeo do zero"],[14,3,"CapCut II: áudio, legenda, efeitos e exportar"],
+[15,3,"Canva I: criar artes para o seu cliente"],[16,3,"Canva II: suas fotos, a logo e baixar a arte"],
+[17,3,"Google Meu Negócio I: aparecer no mapa"],[18,3,"Google Meu Negócio II: manter o perfil vivo"],
+[19,4,"Tour virtual: mostrar o lugar sem o cliente ir"],[20,4,"Mapas: facilitar a chegada do cliente"],
+[21,4,"Seu primeiro vídeo completo"],[22,4,"Como fechar com um cliente"],
+[23,4,"Como cobrar pelo seu serviço"],[24,4,"Entrega e pós-venda"],
+[25,4,"Sistemas para organizar o negócio"],[26,4,"Plano dos 30 dias"]
+];
+var MODN={1:"Módulo 1 · IA do zero",2:"Módulo 2 · Mercado e clientes",3:"Módulo 3 · Ferramentas do zero",4:"Módulo 4 · Serviços e negócio"};
+var n=parseInt(new URLSearchParams(location.search).get('n'),10);
+if(!(n>=1&&n<=26))n=1;
+var a=AULAS[n-1];
+var aid='aula'+(n<10?'0'+n:n);
+document.title='Aprenda Fácil · Aula '+n;
+document.getElementById('modtag').textContent=MODN[a[1]];
+document.getElementById('modlink').textContent='Módulo '+a[1];
+document.getElementById('modlink').href='./#m'+a[1];
+document.getElementById('titulo').textContent=n+'. '+a[2];
+var v=document.getElementById('player');
+v.src='videos/'+aid+'.mp4';
+v.poster='capas/'+aid+'.jpg';
+var prev=document.getElementById('prev'), next=document.getElementById('next');
+if(n>1){prev.href='aula.html?n='+(n-1)}else{prev.classList.add('dis')}
+if(n<26){next.href='aula.html?n='+(n+1)}else{next.classList.add('dis');next.textContent='Fim do curso'}
+v.addEventListener('ended',function(){
+  var w=[];try{w=JSON.parse(localStorage.getItem('af-assistidas')||'[]')}catch(e){}
+  if(w.indexOf(n)<0){w.push(n);localStorage.setItem('af-assistidas',JSON.stringify(w))}
+  var ec=document.getElementById('endcard');
+  document.getElementById('endtxt').textContent=n<26?'Toca em "Próxima aula" para continuar.':'Você terminou o curso. Parabéns!';
+  ec.style.display='block';
+});
+v.play().catch(function(){});
+</script>
+</body></html>
