@@ -75,6 +75,9 @@ footer{margin-top:44px;text-align:center;color:var(--mut);font-size:14px;border-
 .prods li.new{border-color:var(--sc)}
 .prods b{font-size:16px;line-height:1.3}.prods span{color:var(--mut);font-size:14px;flex:1}
 .prods .btn{margin:8px 0 0;padding:11px 18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--card)}
+.tab{font:inherit;font-size:14.5px;font-weight:700;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.tab.on{color:#fff;background:linear-gradient(92deg,var(--sc,#8b5cf6),#ec4899);border-color:transparent}
 </style>
 </head>
 <body>
@@ -113,27 +116,35 @@ footer{margin-top:44px;text-align:center;color:var(--mut);font-size:14px;border-
 
 <section id="pdfs">
 <div class="tag">Guias em PDF</div>
-<h2>Movimento Gentil: 8 exercícios na cadeira</h2>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-tab="novos">Novos</button>
+<button type="button" class="tab" data-tab="saude">Saúde</button>
+<button type="button" class="tab" data-tab="familia">Casa e família</button>
+<button type="button" class="tab" data-tab="negocios">Negócios</button>
+<button type="button" class="tab" data-tab="leitura">Leitura</button>
+<button type="button" class="tab" data-tab="todos">Todos</button>
+</div>
+<div data-cat="saude"><h2>Movimento Gentil: 8 exercícios na cadeira</h2>
 <p>Um guia em PDF com 8 exercícios simples, feitos sentada, para quem tem mais de 55 anos. Material educativo, não substitui orientação médica.</p>
 <dl>
 <div><dt>Preço</dt><dd>R$ 19,90 no checkout</dd></div>
 <div><dt>Pagamento</dt><dd>Pela Cakto</dd></div>
 </dl>
 <a class="btn" href="https://pay.cakto.com.br/3d2787o_1381024" rel="noopener">Comprar o guia</a>
-<h2 style="margin-top:30px">Mais guias e e-books</h2>
-<p>Todos em PDF, pagamento pela Cakto ou Hotmart. O preço aparece no checkout.</p>
+</div>
+<p style="margin-top:14px">Todos em PDF, pagamento pela Cakto ou Hotmart. O preço aparece no checkout.</p>
 <ul class="prods">
-<li class="new"><b>Planner Escolar 2027</b> <span class="live">novo</span><span>Rotina, material e tarefas dos filhos: lista de material, calendário, rotina semanal, controle de provas e notas, para pais sem tempo.</span><span><b style="display:inline;color:#fff">R$ 13,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/ch3kg42_1418171" rel="noopener">Comprar</a></li>
-<li class="new"><b>Contas em Dia em 2027</b> <span class="live">novo</span><span>Guia simples para organizar o dinheiro da casa: 5 passos, 10 regras, planilha de 12 meses e calendário de contas.</span><span><b style="display:inline;color:#fff">R$ 10,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/ujqmv9x_1418029" rel="noopener">Comprar</a></li>
-<li class="new"><b>Receitas de Natal do Sertão</b> <span class="live">novo</span><span>10 receitas passo a passo, cardápio pronto, lista de compras para 8 pessoas e cronograma da ceia.</span><span><b style="display:inline;color:#fff">R$ 14,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/irarxgz_1416642" rel="noopener">Comprar</a></li>
-<li><b>Instagram e WhatsApp para pequenos negócios</b><span>Modelos de postagens, legendas e atendimento para vender mais pelo celular.</span><a class="btn" href="https://pay.cakto.com.br/32eno4o_1261822" rel="noopener">Comprar</a></li>
-<li><b>WhatsApp Business para pequenos negócios</b><span>Catálogo, mensagens automáticas e atendimento no WhatsApp Business gratuito.</span><a class="btn" href="https://pay.cakto.com.br/375yhp5_1268805" rel="noopener">Comprar</a></li>
-<li><b>Seu tempo, de verdade</b><span>Guia prático e caderno de 7 dias para organizar a rotina.</span><a class="btn" href="https://pay.hotmart.com/N108510964A" rel="noopener">Comprar</a></li>
-<li><b>Como o Homem Pensa (James Allen)</b><span>Tradução em português e caderno de prática de 7 dias.</span><a class="btn" href="https://pay.cakto.com.br/oztp2hq_1335586" rel="noopener">Comprar</a></li>
-<li><b>O espelho (Machado de Assis)</b><span>Conto completo e guia de leitura com atividades.</span><a class="btn" href="https://pay.cakto.com.br/97da5x3_1331149" rel="noopener">Comprar</a></li>
-<li><b>A cartomante (Machado de Assis)</b><span>Conto completo, guia de leitura, vocabulário e questões.</span><a class="btn" href="https://pay.cakto.com.br/33956mz_1331354" rel="noopener">Comprar</a></li>
-<li><b>Missa do galo (Machado de Assis)</b><span>Conto completo e guia de leitura.</span><a class="btn" href="https://pay.cakto.com.br/dz8un36_1332031" rel="noopener">Comprar</a></li>
-<li><b>Cantiga de esponsais (Machado de Assis)</b><span>Conto completo, vocabulário, questões com gabarito e escrita.</span><a class="btn" href="https://pay.cakto.com.br/a4vet7y_1336735" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Planner Escolar 2027</b> <span class="live">novo</span><span>Rotina, material e tarefas dos filhos: lista de material, calendário, rotina semanal, controle de provas e notas, para pais sem tempo.</span><span><b style="display:inline;color:#fff">R$ 13,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/ch3kg42_1418171" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Contas em Dia em 2027</b> <span class="live">novo</span><span>Guia simples para organizar o dinheiro da casa: 5 passos, 10 regras, planilha de 12 meses e calendário de contas.</span><span><b style="display:inline;color:#fff">R$ 10,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/ujqmv9x_1418029" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Receitas de Natal do Sertão</b> <span class="live">novo</span><span>10 receitas passo a passo, cardápio pronto, lista de compras para 8 pessoas e cronograma da ceia.</span><span><b style="display:inline;color:#fff">R$ 14,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/irarxgz_1416642" rel="noopener">Comprar</a></li>
+<li data-cat="negocios"><b>Instagram e WhatsApp para pequenos negócios</b><span>Modelos de postagens, legendas e atendimento para vender mais pelo celular.</span><a class="btn" href="https://pay.cakto.com.br/32eno4o_1261822" rel="noopener">Comprar</a></li>
+<li data-cat="negocios"><b>WhatsApp Business para pequenos negócios</b><span>Catálogo, mensagens automáticas e atendimento no WhatsApp Business gratuito.</span><a class="btn" href="https://pay.cakto.com.br/375yhp5_1268805" rel="noopener">Comprar</a></li>
+<li data-cat="familia"><b>Seu tempo, de verdade</b><span>Guia prático e caderno de 7 dias para organizar a rotina.</span><a class="btn" href="https://pay.hotmart.com/N108510964A" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>Como o Homem Pensa (James Allen)</b><span>Tradução em português e caderno de prática de 7 dias.</span><a class="btn" href="https://pay.cakto.com.br/oztp2hq_1335586" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>O espelho (Machado de Assis)</b><span>Conto completo e guia de leitura com atividades.</span><a class="btn" href="https://pay.cakto.com.br/97da5x3_1331149" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>A cartomante (Machado de Assis)</b><span>Conto completo, guia de leitura, vocabulário e questões.</span><a class="btn" href="https://pay.cakto.com.br/33956mz_1331354" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>Missa do galo (Machado de Assis)</b><span>Conto completo e guia de leitura.</span><a class="btn" href="https://pay.cakto.com.br/dz8un36_1332031" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>Cantiga de esponsais (Machado de Assis)</b><span>Conto completo, vocabulário, questões com gabarito e escrita.</span><a class="btn" href="https://pay.cakto.com.br/a4vet7y_1336735" rel="noopener">Comprar</a></li>
 </ul>
 <h2 style="margin-top:30px">Quer divulgar este guia e ganhar 40%?</h2>
 <p>Você recebe 40% de cada venda feita pelo seu link, depois da taxa da plataforma. O pagamento é separado automaticamente no Pix.</p>
@@ -151,6 +162,10 @@ footer{margin-top:44px;text-align:center;color:var(--mut);font-size:14px;border-
 <footer>Nada aqui é cobrado, a não ser a compra de um guia, pela Cakto ou Hotmart.</footer>
 </main>
 <script>
+(function(){var tabs=document.querySelectorAll('.tab'),items=document.querySelectorAll('#pdfs [data-cat]');
+function show(k){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.tab===k)});
+items.forEach(function(e){var c=' '+e.dataset.cat+' ';e.style.display=(k==='todos'||c.indexOf(' '+k+' ')>-1)?'':'none'});}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.tab)})});show('novos');})();
 document.getElementById('copy').addEventListener('click',function(){
 var u='https://app.cakto.com.br/affiliate/invite/22d33145-d919-4ed1-a478-f4f1b8c7c857',b=this;
 function ok(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar o link de convite'},2000)}
