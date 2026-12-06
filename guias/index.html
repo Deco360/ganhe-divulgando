@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprenda Fácil: guias em PDF</title>
+<meta name="description" content="Guias em PDF do Aprenda Fácil: saúde, casa e família, negócios e leitura.">
+<style>
+:root{
+  --bg:#0d0b1a; --card:#1c1735; --line:rgba(255,255,255,.09);
+  --ink:#f4f2ff; --mut:#a79fc9;
+  --v:#8b5cf6; --o:#fb923c; --t:#2dd4bf; --p:#f472b6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 420px at 12% -6%, rgba(139,92,246,.28), transparent 60%),
+    radial-gradient(560px 420px at 95% 12%, rgba(45,212,191,.20), transparent 60%),
+    radial-gradient(700px 520px at 55% 110%, rgba(244,114,182,.16), transparent 60%),
+    var(--bg);}
+main{max-width:820px;margin:0 auto;padding:0 20px 70px}
+a{color:inherit}
+
+/* HERO */
+.hero{padding:64px 0 30px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.4);color:#5eead4;
+  font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+h1{font-size:clamp(38px,7vw,60px);line-height:1.05;margin:18px 0 14px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(92deg,#a78bfa 0%,#f472b6 45%,#fb923c 75%,#2dd4bf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;max-width:560px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:30px 0 6px}
+nav a{padding:9px 18px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:650;
+  background:rgba(28,23,53,.85);border:1px solid var(--line);backdrop-filter:blur(8px);transition:border-color .15s}
+nav a:hover{border-color:rgba(255,255,255,.35)}
+
+/* SECTIONS */
+section{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;position:relative;overflow:hidden}
+section::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sc,#8b5cf6)}
+#curso{--sc:var(--v)}#mentoria{--sc:var(--o)}#servicos{--sc:var(--t)}#pdfs{--sc:var(--p)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:750;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sc,#8b5cf6)}
+.soon{display:inline-block;background:rgba(251,146,60,.15);color:#fdba74;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;letter-spacing:.02em;text-transform:none}
+.live{display:inline-block;background:rgba(52,211,153,.15);color:#34d399;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;letter-spacing:.02em;text-transform:none}
+h2{font-size:23px;line-height:1.25;margin:10px 0 8px;font-weight:750;letter-spacing:-.01em}
+section p{color:var(--mut);margin:0 0 10px}
+section ol,section ul{padding-left:22px;color:var(--mut)}li{margin:7px 0}
+
+.btn{display:inline-block;text-align:center;text-decoration:none;font-weight:800;font-size:16px;color:#fff;
+  padding:14px 26px;border-radius:999px;margin:10px 8px 6px 0;border:0;cursor:pointer;font-family:inherit;
+  background:linear-gradient(92deg,var(--sc,#8b5cf6),#ec4899);box-shadow:0 8px 24px rgba(139,92,246,.35);
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--sc,#8b5cf6);border:1.5px solid var(--sc,#8b5cf6);box-shadow:none}
+.btn.block{display:block;text-align:center}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0;padding:0;list-style:none}
+.cards li{margin:0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s}
+.cards li:hover{border-color:var(--sc)}
+.cards b{display:block;font-size:15px}
+.cards span{color:var(--mut);font-size:14px}
+
+dl{margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}
+dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid var(--line)}
+dl div:first-child{border-top:0}dt{color:var(--mut)}dd{margin:0;font-weight:700;text-align:right}
+.note{margin-top:20px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.3);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--mut)}
+.note b{color:#fdba74}
+
+footer{margin-top:44px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:26px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0;padding:0;list-style:none}
+.prods li{margin:0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.prods li.new{border-color:var(--sc)}
+.prods b{font-size:16px;line-height:1.3}.prods span{color:var(--mut);font-size:14px;flex:1}
+.prods .btn{margin:8px 0 0;padding:11px 18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--card)}
+.tab{font:inherit;font-size:14.5px;font-weight:700;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.tab.on{color:#fff;background:linear-gradient(92deg,var(--sc,#8b5cf6),#ec4899);border-color:transparent}
+
+.fab{position:fixed;right:16px;z-index:50;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.fab-wa{bottom:20px;background:#25D366}
+.fab-top{bottom:88px;background:#2a2540;color:#fff;font-size:26px;line-height:1;opacity:0;pointer-events:none;transition:opacity .2s;border:1px solid #4a4370}
+.fab-top.show{opacity:1;pointer-events:auto}
+.svc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.svc summary{list-style:none;cursor:pointer;padding:16px 44px 16px 16px;position:relative}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--t);font-weight:700}
+.svc[open] summary::after{content:"\2212"}
+.svc[open]{border-color:rgba(45,212,191,.5)}
+.svc summary b{display:block;font-size:17px}.svc summary small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.svc-body{padding:0 16px 16px}.svc-body h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--t);margin:14px 0 6px}
+.svc-body ul{margin:0;padding-left:20px}.svc-body .note{font-size:14px}.svc-body .note a{color:var(--t)}
+.workgrid{display:grid;gap:12px}.work{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding-bottom:12px}
+.work img{width:100%;height:auto;display:block;margin-bottom:8px}.work b,.work span,.work a{display:block;margin:0 12px}.work span{color:var(--mut);font-size:14px}.work a{margin-top:6px;font-weight:700;color:var(--t);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <span class="badge"><span class="dot"></span> Guias em PDF</span>
+  <h1>Aprenda Fácil</h1>
+  <p class="lead">Guias práticos em PDF, com letra grande, para ler no celular.</p>
+  <nav aria-label="Atalhos"><a href="../">Página inicial</a><a href="#pdfs">Guias</a></nav>
+</header>
+
+<section id="pdfs">
+<div class="tag">Guias em PDF</div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-tab="novos">Novos</button>
+<button type="button" class="tab" data-tab="saude">Saúde</button>
+<button type="button" class="tab" data-tab="familia">Casa e família</button>
+<button type="button" class="tab" data-tab="negocios">Negócios</button>
+<button type="button" class="tab" data-tab="leitura">Leitura</button>
+<button type="button" class="tab" data-tab="todos">Todos</button>
+</div>
+<div data-cat="saude"><h2>Movimento Gentil: 8 exercícios na cadeira</h2>
+<p>Um guia em PDF com 8 exercícios simples, feitos sentada, para quem tem mais de 55 anos. Material educativo, não substitui orientação médica.</p>
+<dl>
+<div><dt>Preço</dt><dd>R$ 19,90 no checkout</dd></div>
+<div><dt>Pagamento</dt><dd>Pela Cakto</dd></div>
+</dl>
+<a class="btn" href="https://pay.cakto.com.br/3d2787o_1381024" rel="noopener">Comprar o guia</a>
+</div>
+<p style="margin-top:14px">Todos em PDF, pagamento pela Cakto ou Hotmart. O preço aparece no checkout.</p>
+<ul class="prods">
+<li class="new" data-cat="novos familia"><b>Guarda-Roupa Organizado</b> <span class="live">novo</span><span>Arrume o armário em um fim de semana, mesmo em casa pequena: método FICA, DOA, CONSERTA, jeito certo de dobrar e pendurar, dicas contra mofo e plano de 4 etapas.</span><span><b style="display:inline;color:#fff">R$ 12,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/33d3whm_1420637" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos saude"><b>Mexa-se em Casa 55+</b> <span class="live">novo</span><span>Alongamentos e exercícios leves para fazer em casa: 20 minutos por dia com uma cadeira e uma garrafa d'água, aquecimento, equilíbrio, força leve e plano da semana. Letra grande e orientações de segurança.</span><span><b style="display:inline;color:#fff">R$ 14,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/u8xgd35_1420438" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Marmitas da Semana</b> <span class="live">novo</span><span>Cozinhe 1 vez e coma a semana toda: 6 receitas que rendem 10 marmitas, lista de compras, passo a passo de congelamento e regras de segurança para não estragar a comida.</span><span><b style="display:inline;color:#fff">R$ 12,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/333p4at_1420161" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos negocios"><b>Finanças do Autônomo 2027</b> <span class="live">novo</span><span>Separe o dinheiro do trabalho e da casa, defina seu salário, cobre o preço certo (com exemplos em reais), mantenha o MEI em dia e monte sua reserva. Com modelo de anotação do mês.</span><span><b style="display:inline;color:#fff">R$ 13,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/37nosp6_1419769" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Celular Fácil para a Melhor Idade</b> <span class="live">novo</span><span>WhatsApp (mensagem, áudio, foto e vídeo-chamada), fotos, letra e volume maiores e as 6 regras de ouro para não cair em golpe. Letra grande, passo a passo.</span><span><b style="display:inline;color:#fff">R$ 12,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/7i2unuc_1419485" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Casa Organizada em 30 Dias</b> <span class="live">novo</span><span>30 tarefas pequenas, uma por dia, para deixar a casa em ordem sem cansar: quartos, cozinha, banheiro, papelada e uma rotina de 15 minutos.</span><span><b style="display:inline;color:#fff">R$ 12,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/zrq2sh5_1419128" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos negocios"><b>Bolos e Doces Caseiros que Vendem</b> <span class="live">novo</span><span>Receitas que saem rápido (bolo de pote, brigadeiro gourmet, bolo de fubá), como calcular o preço sem prejuízo e onde vender na sua cidade.</span><span><b style="display:inline;color:#fff">R$ 14,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/32rk5h3_1418872" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos leitura"><b>30 Dias de Fé</b> <span class="live">novo</span><span>Um devocional simples para o dia a dia: um versículo, um pensamento e uma oração para cada dia, com letra grande e espaço para escrever.</span><span><b style="display:inline;color:#fff">R$ 12,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/36ef3es_1418814" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos saude"><b>Caderno de Saúde 55+</b> <span class="live">novo</span><span>Remédios, pressão, consultas e exames num só lugar: ficha de emergência, lista de remédios com horário, controle de pressão e glicemia, com letra grande.</span><span><b style="display:inline;color:#fff">R$ 14,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/bj2vpas_1418742" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Planner Escolar 2027</b> <span class="live">novo</span><span>Rotina, material e tarefas dos filhos: lista de material, calendário, rotina semanal, controle de provas e notas, para pais sem tempo.</span><span><b style="display:inline;color:#fff">R$ 13,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/ch3kg42_1418171" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Contas em Dia em 2027</b> <span class="live">novo</span><span>Guia simples para organizar o dinheiro da casa: 5 passos, 10 regras, planilha de 12 meses e calendário de contas.</span><span><b style="display:inline;color:#fff">R$ 10,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/ujqmv9x_1418029" rel="noopener">Comprar</a></li>
+<li class="new" data-cat="novos familia"><b>Receitas de Natal do Sertão</b> <span class="live">novo</span><span>10 receitas passo a passo, cardápio pronto, lista de compras para 8 pessoas e cronograma da ceia.</span><span><b style="display:inline;color:#fff">R$ 14,90 no checkout</b></span><a class="btn" href="https://pay.cakto.com.br/irarxgz_1416642" rel="noopener">Comprar</a></li>
+<li data-cat="negocios"><b>Instagram e WhatsApp para pequenos negócios</b><span>Modelos de postagens, legendas e atendimento para vender mais pelo celular.</span><a class="btn" href="https://pay.cakto.com.br/32eno4o_1261822" rel="noopener">Comprar</a></li>
+<li data-cat="negocios"><b>WhatsApp Business para pequenos negócios</b><span>Catálogo, mensagens automáticas e atendimento no WhatsApp Business gratuito.</span><a class="btn" href="https://pay.cakto.com.br/375yhp5_1268805" rel="noopener">Comprar</a></li>
+<li data-cat="familia"><b>Seu tempo, de verdade</b><span>Guia prático e caderno de 7 dias para organizar a rotina.</span><a class="btn" href="https://pay.hotmart.com/N108510964A" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>Como o Homem Pensa (James Allen)</b><span>Tradução em português e caderno de prática de 7 dias.</span><a class="btn" href="https://pay.cakto.com.br/oztp2hq_1335586" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>O espelho (Machado de Assis)</b><span>Conto completo e guia de leitura com atividades.</span><a class="btn" href="https://pay.cakto.com.br/97da5x3_1331149" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>A cartomante (Machado de Assis)</b><span>Conto completo, guia de leitura, vocabulário e questões.</span><a class="btn" href="https://pay.cakto.com.br/33956mz_1331354" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>Missa do galo (Machado de Assis)</b><span>Conto completo e guia de leitura.</span><a class="btn" href="https://pay.cakto.com.br/dz8un36_1332031" rel="noopener">Comprar</a></li>
+<li data-cat="leitura"><b>Cantiga de esponsais (Machado de Assis)</b><span>Conto completo, vocabulário, questões com gabarito e escrita.</span><a class="btn" href="https://pay.cakto.com.br/a4vet7y_1336735" rel="noopener">Comprar</a></li>
+</ul>
+<h2 style="margin-top:30px">Quer divulgar este guia e ganhar 40%?</h2>
+<p>Você recebe 40% de cada venda feita pelo seu link, depois da taxa da plataforma. O pagamento é separado automaticamente no Pix.</p>
+<ol>
+<li>Abra o link de convite abaixo e entre na Cakto (é grátis). Crie sua conta se ainda não tiver.</li>
+<li>Peça a afiliação ao guia "Movimento Gentil". Ela é liberada na hora.</li>
+<li>Copie o seu link de afiliado dentro da Cakto.</li>
+<li>Divulgue o seu link no WhatsApp, no status e para amigos e família.</li>
+</ol>
+<a class="btn" href="https://app.cakto.com.br/affiliate/invite/22d33145-d919-4ed1-a478-f4f1b8c7c857" rel="noopener">Entrar como afiliado</a>
+<button class="btn alt" id="copy" type="button">Copiar o link de convite</button>
+<div class="note"><b>Antes de começar.</b> Comissão varia por venda e não há ganho garantido. Quem não vender, não recebe.</div>
+</section>
+
+<footer>Nada aqui é cobrado, a não ser a compra de um guia, pela Cakto ou Hotmart.</footer>
+</main>
+<script>
+(function(){var tabs=document.querySelectorAll('.tab'),items=document.querySelectorAll('#pdfs [data-cat]');
+function show(k){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.tab===k)});
+items.forEach(function(e){var c=' '+e.dataset.cat+' ';e.style.display=(k==='todos'||c.indexOf(' '+k+' ')>-1)?'':'none'});}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.tab)})});show('novos');})();
+document.getElementById('copy').addEventListener('click',function(){
+var u='https://app.cakto.com.br/affiliate/invite/22d33145-d919-4ed1-a478-f4f1b8c7c857',b=this;
+function ok(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar o link de convite'},2000)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copie o link:',u)})}else{prompt('Copie o link:',u)}
+});
+</script>
+<a class="fab fab-wa" href="https://wa.me/5587991700675?text=Oi!%20Vim%20pelo%20site%20Aprenda%20F%C3%A1cil." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+<button class="fab fab-top" id="toTop" aria-label="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>(function(){var b=document.getElementById('toTop');function f(){b.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',f,{passive:true});f()})();</script>
+</body></html>
