@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como criar seu avatar: curso completo | Aprenda Fácil</title>
+<meta name="description" content="Curso Como criar seu avatar: 18 aulas em 5 módulos. Clone você e a sua voz, faça vídeos no Muse e venda na internet com o seu avatar. Direto no celular.">
+<style>
+:root{
+  --bg:#0d0b1a; --bg2:#151129; --card:#1c1735; --line:rgba(255,255,255,.09);
+  --ink:#f4f2ff; --mut:#a79fc9;
+  --m1:#8b5cf6; --m2:#fb923c; --m3:#2dd4bf; --m4:#f472b6; --m5:#facc15;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 420px at 12% -6%, rgba(139,92,246,.28), transparent 60%),
+    radial-gradient(560px 420px at 95% 12%, rgba(45,212,191,.20), transparent 60%),
+    radial-gradient(700px 520px at 55% 110%, rgba(244,114,182,.16), transparent 60%),
+    var(--bg);}
+main{max-width:980px;margin:0 auto;padding:0 20px 70px}
+a{color:inherit}
+
+/* HERO */
+.hero{padding:64px 0 34px;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.4);color:#c4b5fd;
+  font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.tag .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+h1{font-size:clamp(34px,6.4vw,56px);line-height:1.08;margin:18px 0 14px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(92deg,#a78bfa 0%,#f472b6 45%,#fb923c 75%,#2dd4bf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;max-width:640px;margin:0 auto}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 22px;min-width:118px}
+.stat b{display:block;font-size:24px;font-weight:800}
+.stat span{color:var(--mut);font-size:13px}
+
+.cta{display:inline-block;margin-top:30px;padding:15px 34px;border-radius:999px;text-decoration:none;
+  font-weight:800;font-size:17px;color:#fff;
+  background:linear-gradient(92deg,#8b5cf6,#ec4899);box-shadow:0 10px 30px rgba(139,92,246,.45);
+  transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(236,72,153,.5)}
+
+/* PROGRESS */
+.progress{max-width:520px;margin:26px auto 0;text-align:left}
+.progress .lbl{display:flex;justify-content:space-between;color:var(--mut);font-size:13.5px;margin-bottom:7px}
+.bar{height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#2dd4bf,#8b5cf6,#ec4899);transition:width .6s ease}
+
+/* NAV */
+nav{position:sticky;top:10px;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:36px 0 6px}
+nav a{padding:9px 18px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:650;
+  background:rgba(28,23,53,.85);border:1px solid var(--line);backdrop-filter:blur(8px);transition:border-color .15s}
+nav a:hover{border-color:rgba(255,255,255,.35)}
+
+/* MODULES */
+.mod{margin-top:44px}
+.mod-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.mod-head .n{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-weight:800;font-size:19px;color:#0d0b1a;background:var(--mc,#8b5cf6)}
+.mod-head h2{font-size:22px;margin:0;font-weight:750;letter-spacing:-.01em}
+.mod-head small{display:block;color:var(--mut);font-weight:500;font-size:14px;margin-top:2px}
+#m1{--mc:var(--m1)}#m2{--mc:var(--m2)}#m3{--mc:var(--m3)}#m4{--mc:var(--m4)}#m5{--mc:var(--m5)}
+
+.alist{display:flex;flex-direction:column;gap:9px}
+.row{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s}
+.row:hover{border-color:var(--mc)}
+.row .pn{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#0d0b1a;background:var(--mc,#8b5cf6)}
+.row .rt{flex:1;font-weight:650;font-size:15.5px;line-height:1.35}
+.row .rd{flex:none;color:var(--mut);font-size:12.5px;font-weight:700}
+.row .ra{flex:none;color:var(--mc);font-weight:900}
+.row .ok{display:none;color:#34d399;font-size:12px;font-weight:800}
+.row.watched .ok{display:inline}.row.watched{opacity:.8}
+@media (max-width:520px){.row{padding:13px 12px}.row .rt{font-size:15px}}
+
+footer{margin-top:56px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:26px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <span class="tag"><span class="dot"></span> Curso novo · no ar</span>
+  <h1>Como criar seu avatar</h1>
+  <p class="lead">Clone você e a sua voz, faça vídeos com o seu avatar usando ferramentas grátis e aprenda a vender na internet com ele. 18 aulas em 5 módulos, direto no celular.</p>
+  <div class="stats">
+    <div class="stat"><b>18</b><span>aulas</span></div>
+    <div class="stat"><b>5</b><span>módulos</span></div>
+    <div class="stat"><b>grátis</b><span>ferramentas</span></div>
+  </div>
+  <a class="cta" id="cta" href="aula.html?n=1" target="_blank" rel="noopener">Começar agora ▶</a>
+  <div class="progress">
+    <div class="lbl"><span>Seu progresso</span><span id="ptxt">0 de 18 aulas</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+</header>
+
+<nav aria-label="Atalhos">
+  <a href="../">Página inicial</a>
+  <a href="../curso/" target="_blank" rel="noopener">Curso 1: vídeo com IA</a>
+  <a href="#m1">Módulo 1</a>
+  <a href="#m2">Módulo 2</a>
+  <a href="#m3">Módulo 3</a>
+  <a href="#m4">Módulo 4</a>
+  <a href="#m5">Módulo 5</a>
+</nav>
+
+<section class="mod" id="m1">
+  <div class="mod-head"><span class="n">1</span><div><h2>O básico do avatar</h2><small>O que é, para que serve e os caminhos</small></div></div>
+  <div class="grid" data-mod="1"></div>
+</section>
+<section class="mod" id="m2">
+  <div class="mod-head"><span class="n">2</span><div><h2>Clonando você</h2><small>Da sua foto e do seu vídeo ao seu avatar</small></div></div>
+  <div class="grid" data-mod="2"></div>
+</section>
+<section class="mod" id="m3">
+  <div class="mod-head"><span class="n">3</span><div><h2>Clonando a voz</h2><small>A sua voz falando pelo avatar</small></div></div>
+  <div class="grid" data-mod="3"></div>
+</section>
+<section class="mod" id="m4">
+  <div class="mod-head"><span class="n">4</span><div><h2>Vídeos com o avatar no Muse</h2><small>Foto + texto viram vídeo falado</small></div></div>
+  <div class="grid" data-mod="4"></div>
+</section>
+<section class="mod" id="m5">
+  <div class="mod-head"><span class="n">5</span><div><h2>Vendendo com o seu avatar</h2><small>Perfil, conteúdo e clientes</small></div></div>
+  <div class="grid" data-mod="5"></div>
+</section>
+
+<footer>Toque no nome da aula para assistir: o vídeo abre em uma janela nova, na vertical, formato de celular. Seu progresso fica salvo neste aparelho.</footer>
+</main>
+<script>
+var AULAS=[
+[1,1,"O que é um avatar de IA (e por que ter um)","—"],
+[2,1,"Dois caminhos: clonar você ou criar um personagem","—"],
+[3,1,"As ferramentas grátis que vamos usar","—"],
+[4,2,"A foto e o vídeo certos para clonar você","—"],
+[5,2,"Criando seu avatar no HeyGen, passo a passo","—"],
+[6,2,"A verificação que prova que é você","—"],
+[7,3,"Gravando a amostra de voz do jeito certo","—"],
+[8,3,"Clonando a sua voz de graça","—"],
+[9,3,"Cuidados com a sua voz clonada","—"],
+[10,4,"Muse do zero: conta e primeiro contato","—"],
+[11,4,"Seu primeiro vídeo de avatar no Muse","—"],
+[12,4,"A mesma voz e o mesmo estilo em todos os clipes","—"],
+[13,4,"Juntando os clipes e exportando para o celular","—"],
+[14,5,"O perfil do seu avatar: nome, nicho e bio","—"],
+[15,5,"Conteúdo que vende (e o aviso \"criada com IA\")","—"],
+[16,5,"Levando o seguidor para o WhatsApp","—"],
+[17,5,"Vendendo vídeos de avatar para negócios da cidade","—"],
+[18,5,"Plano de 30 dias com o seu avatar","—"]
+];
+var TOTAL=AULAS.length;
+function watched(){try{return JSON.parse(localStorage.getItem('afa-assistidas')||'[]')}catch(e){return[]}}
+var w=watched();
+document.querySelectorAll('.grid').forEach(function(g){
+  var mod=+g.dataset.mod, html='';
+  AULAS.forEach(function(a){
+    if(a[1]!==mod)return;
+    var n=a[0], t=a[2], d=a[3], v=w.indexOf(n)>=0;
+    html+='<a class="row'+(v?' watched':'')+'" href="aula.html?n='+n+'" target="_blank" rel="noopener">'
+      +'<span class="pn">'+n+'</span><span class="rt">'+t+' <span class="ok">✓ assistida</span></span>'
+      +'<span class="rd">'+d+'</span><span class="ra">▶</span></a>';
+  });
+  g.innerHTML='<div class="alist">'+html+'</div>';
+});
+var feitas=w.filter(function(n){return n>=1&&n<=TOTAL}).length;
+document.getElementById('pbar').style.width=(feitas/TOTAL*100)+'%';
+document.getElementById('ptxt').textContent=feitas+' de '+TOTAL+' aulas';
+var prox=1;for(var i=1;i<=TOTAL;i++){if(w.indexOf(i)<0){prox=i;break}prox=TOTAL}
+var cta=document.getElementById('cta');
+cta.href='aula.html?n='+prox;
+cta.textContent=feitas===0?'Começar agora ▶':(feitas>=TOTAL?'Ver de novo ▶':'Continuar · aula '+prox+' ▶');
+</script>
+</body></html>
