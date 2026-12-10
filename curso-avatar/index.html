@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como criar seu avatar: curso completo | Aprenda Fácil</title>
-<meta name="description" content="Curso Como criar seu avatar: 18 aulas em 5 módulos. Clone você e a sua voz, faça vídeos no Muse e venda na internet com o seu avatar. Direto no celular.">
+<title>Como criar seu avatar | Aprenda Fácil</title>
+<meta name="description" content="Curso Como criar seu avatar: 18 aulas em 5 módulos, publicadas aos poucos. Clone você e a sua voz, faça vídeos no Muse e venda na internet com o seu avatar. Direto no celular.">
 <style>
 :root{
   --bg:#0d0b1a; --bg2:#151129; --card:#1c1735; --line:rgba(255,255,255,.09);
@@ -75,6 +75,9 @@ nav a:hover{border-color:rgba(255,255,255,.35)}
 .row .ra{flex:none;color:var(--mc);font-weight:900}
 .row .ok{display:none;color:#34d399;font-size:12px;font-weight:800}
 .row.watched .ok{display:inline}.row.watched{opacity:.8}
+.row.soon{opacity:.5;cursor:default}
+.row.soon:hover{border-color:var(--line)}
+.row.soon .pn{background:rgba(255,255,255,.16);color:var(--ink)}
 @media (max-width:520px){.row{padding:13px 12px}.row .rt{font-size:15px}}
 
 footer{margin-top:56px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:26px}
@@ -83,9 +86,9 @@ footer{margin-top:56px;text-align:center;color:var(--mut);font-size:14px;border-
 <body>
 <main>
 <header class="hero">
-  <span class="tag"><span class="dot"></span> Curso novo · no ar</span>
+  <span class="tag"><span class="dot"></span> Curso em andamento · aulas novas a caminho</span>
   <h1>Como criar seu avatar</h1>
-  <p class="lead">Clone você e a sua voz, faça vídeos com o seu avatar usando ferramentas grátis e aprenda a vender na internet com ele. 18 aulas em 5 módulos, direto no celular.</p>
+  <p class="lead">Clone você e a sua voz, faça vídeos com o seu avatar usando ferramentas grátis e aprenda a vender na internet com ele. 18 aulas em 5 módulos, direto no celular. As primeiras aulas já estão no ar e as próximas chegam em breve.</p>
   <div class="stats">
     <div class="stat"><b>18</b><span>aulas</span></div>
     <div class="stat"><b>5</b><span>módulos</span></div>
@@ -160,9 +163,15 @@ document.querySelectorAll('.grid').forEach(function(g){
   AULAS.forEach(function(a){
     if(a[1]!==mod)return;
     var n=a[0], t=a[2], d=a[3], v=w.indexOf(n)>=0;
-    html+='<a class="row'+(v?' watched':'')+'" href="aula.html?n='+n+'" target="_blank" rel="noopener">'
-      +'<span class="pn">'+n+'</span><span class="rt">'+t+' <span class="ok">✓ assistida</span></span>'
-      +'<span class="rd">'+d+'</span><span class="ra">▶</span></a>';
+    if(d==='\u2014'){
+      html+='<div class="row soon" aria-disabled="true">'
+        +'<span class="pn">'+n+'</span><span class="rt">'+t+'</span>'
+        +'<span class="rd">em breve</span><span class="ra">🔒</span></div>';
+    }else{
+      html+='<a class="row'+(v?' watched':'')+'" href="aula.html?n='+n+'" target="_blank" rel="noopener">'
+        +'<span class="pn">'+n+'</span><span class="rt">'+t+' <span class="ok">✓ assistida</span></span>'
+        +'<span class="rd">'+d+'</span><span class="ra">▶</span></a>';
+    }
   });
   g.innerHTML='<div class="alist">'+html+'</div>';
 });
