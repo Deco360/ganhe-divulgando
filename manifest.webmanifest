@@ -1,0 +1,15 @@
+{
+  "name": "Aprenda Fácil",
+  "short_name": "Aprenda Fácil",
+  "description": "Curso, mentoria, serviços e guias em PDF para quem quer crescer com vídeo e internet.",
+  "lang": "pt-BR",
+  "start_url": "/ganhe-divulgando/",
+  "scope": "/ganhe-divulgando/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b1a",
+  "theme_color": "#0d0b1a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
